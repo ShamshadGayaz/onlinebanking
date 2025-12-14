@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank | Online Banking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #60a5fa;
+            --secondary: #10b981;
+            --secondary-dark: #0da271;
+            --danger: #ef4444;
+            --danger-dark: #dc2626;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --dark-blue: #111827;
+            --light: #f9fafb;
+            --gray: #9ca3af;
+            --light-gray: #e5e7eb;
+            --border-radius: 10px;
+            --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background-color: #f3f4f6;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .login-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .login-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .login-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .login-body {
+            padding: 30px;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .login-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .login-form .input-with-icon {
+            position: relative;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        
+        .login-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .demo-credentials {
+            background-color: #f0f9ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 4px;
+        }
+        
+        .demo-credentials h4 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .demo-credentials p {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+        
+        /* Main Banking App */
+        .banking-app {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .bank-header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .bank-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .user-name {
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            padding: 8px 16px;
+            background-color: transparent;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logout-btn:hover {
+            background-color: #fef2f2;
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            padding: 30px 0;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .welcome-banner h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .welcome-banner p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .quick-action-btn {
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .quick-action-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Account Summary */
+        .account-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .account-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            transition: var(--transition);
+        }
+        
+        .account-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .account-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .account-title {
+            font-size: 16px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .account-balance {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .account-number {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .account-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 8px 16px;
+            background-color: var(--light);
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .action-btn:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .action-btn.primary {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .action-btn.primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Transactions & Transfer Section */
+        .transactions-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .transactions-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Recent Transactions */
+        .recent-transactions {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+        
+        .section-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .transactions-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .transaction-item {
+            padding: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+        
+        .transaction-item:hover {
+            background-color: #f9fafb;
+        }
+        
+        .transaction-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .transaction-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .transaction-icon.income {
+            background-color: #d1fae5;
+            color: var(--secondary);
+        }
+        
+        .transaction-icon.expense {
+            background-color: #fee2e2;
+            color: var(--danger);
+        }
+        
+        .transaction-icon.transfer {
+            background-color: #dbeafe;
+            color: var(--primary);
+        }
+        
+        .transaction-details h4 {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .transaction-details p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .transaction-amount {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .transaction-amount.positive {
+            color: var(--secondary);
+        }
+        
+        .transaction-amount.negative {
+            color: var(--danger);
+        }
+        
+        .no-transactions {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--gray);
+        }
+        
+        /* Transfer Funds */
+        .transfer-funds {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+        }
+        
+        .transfer-funds h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .transfer-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .transfer-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .transfer-form input,
+        .transfer-form select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .transfer-form input:focus,
+        .transfer-form select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .transfer-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        .transfer-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .transfer-btn:disabled {
+            background-color: var(--light-gray);
+            color: var(--gray);
+            cursor: not-allowed;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--dark);
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-actions {
+            padding: 20px;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--light-gray);
+            color: var(--dark);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--light-gray);
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: white;
+            color: var(--dark);
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            max-width: 350px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+        
+        .toast.warning {
+            border-left-color: var(--warning);
+        }
+        
+        .toast-icon {
+            font-size: 20px;
+        }
+        
+        .toast.success .toast-icon {
+            color: var(--secondary);
+        }
+        
+        .toast.error .toast-icon {
+            color: var(--danger);
+        }
+        
+        .toast.warning .toast-icon {
+            color: var(--warning);
+        }
+        
+        /* Footer */
+        .bank-footer {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-section h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #d1d5db;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .security-notice {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 20px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .account-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 10px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                max-width: 100%;
+            }
+            
+            .account-balance {
+                font-size: 28px;
+            }
+            
+            .account-actions {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>
+                    <i class="fas fa-university"></i>
+                    SecureBank
+                </h1>
+                <p>Secure Online Banking</p>
+            </div>
+            
+            <div class="login-body">
+                <form class="login-form" id="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="username" placeholder="Enter your username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </button>
+                    
+                    <div class="demo-credentials">
+                        <h4>Demo Credentials</h4>
+                        <p><strong>Username:</strong> demo_user</p>
+                        <p><strong>Password:</strong> password123</p>
+                        <p><small>Use these credentials to test the application</small></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Banking App (Hidden initially) -->
+    <div class="banking-app" id="banking-app">
+        <!-- Header -->
+        <header class="bank-header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="#" class="bank-logo">
+                        <i class="fas fa-university"></i>
+                        SecureBank
+                    </a>
+                    
+                    <div class="user-info">
+                        <div class="user-avatar" id="user-avatar">JD</div>
+                        <div class="user-name" id="user-name">John Doe</div>
+                        <button class="logout-btn" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="dashboard">
+            <div class="container">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <h2>Welcome back, <span id="welcome-name">John</span>!</h2>
+                    <p>Your financial hub for managing accounts, transactions, and transfers securely.</p>
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" id="quick-transfer-btn">
+                            <i class="fas fa-exchange-alt"></i>
+                            Quick Transfer
+                        </button>
+                        <button class="quick-action-btn" id="view-statements-btn">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            View Statements
+                        </button>
+                        <button class="quick-action-btn" id="contact-support-btn">
+                            <i class="fas fa-headset"></i>
+                            Contact Support
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Account Summary -->
+                <div class="account-summary">
+                    <div class="account-card">
+                        <div class="account-header">
+                            <div class="account-title">Checking Account</div>
+                            <i class="fas fa-credit-card" style="color: var(--primary); font-size: 24px;"></i>
+                        </div>
+                        <div class="account-balance" id="checking-balance">$12,450.75</div>
+                        <div class="account-number">Account: **** 4832</div>
+                        <div class="account-actions">
+                            <button class="action-btn primary" id="transfer-from-checking">
+                                <i class="fas fa-paper-plane"></i>
+                                Transfer
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-history"></i>
+                                History
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="account-card">
+                        <div class="account-header">
+                            <div class="account-title">Savings Account</div>
+                            <i class="fas fa-piggy-bank" style="color: var(--secondary); font-size: 24px;"></i>
+                        </div>
+                        <div class="account-balance" id="savings-balance">$45,820.30</div>
+                        <div class="account-number">Account: **** 7816</div>
+                        <div class="account-actions">
+                            <button class="action-btn primary" id="transfer-from-savings">
+                                <i class="fas fa-paper-plane"></i>
+                                Transfer
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-chart-line"></i>
+                                Growth
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="account-card">
+                        <div class="account-header">
+                            <div class="account-title">Credit Card</div>
+                            <i class="fas fa-credit-card" style="color: var(--danger); font-size: 24px;"></i>
+                        </div>
+                        <div class="account-balance">$2,150.00</div>
+                        <div class="account-number">Card: **** 5543</div>
+                        <div class="account-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                Pay Bill
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-chart-pie"></i>
+                                Spending
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Transactions & Transfer Section -->
+                <div class="transactions-section">
+                    <!-- Recent Transactions -->
+                    <div class="recent-transactions">
+                        <div class="section-header">
+                            <h3>Recent Transactions</h3>
+                            <a href="#" class="view-all">
+                                View All
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="transactions-list" id="transactions-list">
+                            <!-- Transactions will be dynamically added here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Transfer Funds -->
+                    <div class="transfer-funds">
+                        <h3>Transfer Funds</h3>
+                        <form class="transfer-form" id="transfer-form">
+                            <div class="form-group">
+                                <label for="from-account">From Account</label>
+                                <select id="from-account" required>
+                                    <option value="">Select account</option>
+                                    <option value="checking">Checking Account (****4832)</option>
+                                    <option value="savings">Savings Account (****7816)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="to-account">To Account</label>
+                                <select id="to-account" required>
+                                    <option value="">Select account</option>
+                                    <option value="savings">Savings Account (****7816)</option>
+                                    <option value="checking">Checking Account (****4832)</option>
+                                    <option value="external">External Account</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="amount">Amount</label>
+                                <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="description">Description (Optional)</label>
+                                <input type="text" id="description" placeholder="e.g., Rent payment">
+                            </div>
+                            
+                            <button type="submit" class="transfer-btn" id="transfer-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Transfer Now
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bank-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>SecureBank</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Investor Relations</a></li>
+                            <li><a href="#">Newsroom</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Accounts</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Checking Accounts</a></li>
+                            <li><a href="#">Savings Accounts</a></li>
+                            <li><a href="#">Credit Cards</a></li>
+                            <li><a href="#">Loans</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Security Center</a></li>
+                            <li><a href="#">Report Fraud</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Legal</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                            <li><a href="#">Disclosures</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="security-notice">
+                    <p><i class="fas fa-shield-alt"></i> SecureBank uses bank-level encryption to protect your information. This is a demo application for educational purposes only.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Transfer Confirmation Modal -->
+    <div class="modal" id="transfer-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Transfer</h3>
+                <button class="close-modal" id="close-transfer-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Please confirm the following transfer details:</p>
+                <div id="transfer-details">
+                    <!-- Transfer details will be dynamically added here -->
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="cancel-transfer">Cancel</button>
+                <button class="btn btn-primary" id="confirm-transfer">Confirm Transfer</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Transfer Successful</h3>
+                <button class="close-modal" id="close-success-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="width: 80px; height: 80px; background-color: #d1fae5; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                        <i class="fas fa-check" style="font-size: 36px; color: var(--secondary);"></i>
+                    </div>
+                    <h3 style="margin-bottom: 10px;">Transfer Completed</h3>
+                    <p id="success-message">Your funds have been transferred successfully.</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="close-success-btn">Done</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <div>
+            <div id="toast-title">Success</div>
+            <div id="toast-message" style="font-size: 14px; color: var(--gray);">Operation completed successfully</div>
+        </div>
+    </div>
+    
+    <script>
+        // Online Banking Application
+        class OnlineBankingApp {
+            constructor() {
+                // User data
+                this.currentUser = null;
+                this.isLoggedIn = false;
+                
+                // Account data
+                this.accounts = {
+                    checking: {
+                        name: "Checking Account",
+                        balance: 12450.75,
+                        accountNumber: "****4832",
+                        type: "checking"
+                    },
+                    savings: {
+                        name: "Savings Account",
+                        balance: 45820.30,
+                        accountNumber: "****7816",
+                        type: "savings"
+                    },
+                    credit: {
+                        name: "Credit Card",
+                        balance: 2150.00,
+                        accountNumber: "****5543",
+                        type: "credit"
+                    }
+                };
+                
+                // Demo users
+                this.users = {
+                    "demo_user": {
+                        username: "demo_user",
+                        password: "password123",
+                        fullName: "John Doe",
+                        avatarInitials: "JD",
+                        welcomeName: "John"
+                    },
+                    "jane_smith": {
+                        username: "jane_smith",
+                        password: "secure456",
+                        fullName: "Jane Smith",
+                        avatarInitials: "JS",
+                        welcomeName: "Jane"
+                    }
+                };
+                
+                // Transaction history
+                this.transactions = [
+                    {
+                        id: 1,
+                        type: "expense",
+                        title: "Netflix Subscription",
+                        description: "Monthly subscription",
+                        amount: 15.99,
+                        date: "2023-11-05",
+                        account: "checking",
+                        icon: "fas fa-tv"
+                    },
+                    {
+                        id: 2,
+                        type: "expense",
+                        title: "Grocery Store",
+                        description: "Weekly groceries",
+                        amount: 125.75,
+                        date: "2023-11-04",
+                        account: "checking",
+                        icon: "fas fa-shopping-cart"
+                    },
+                    {
+                        id: 3,
+                        type: "income",
+                        title: "Salary Deposit",
+                        description: "Monthly salary",
+                        amount: 3500.00,
+                        date: "2023-11-01",
+                        account: "checking",
+                        icon: "fas fa-money-check-alt"
+                    },
+                    {
+                        id: 4,
+                        type: "transfer",
+                        title: "Transfer to Savings",
+                        description: "Monthly savings",
+                        amount: 500.00,
+                        date: "2023-10-28",
+                        account: "savings",
+                        icon: "fas fa-exchange-alt"
+                    },
+                    {
+                        id: 5,
+                        type: "expense",
+                        title: "Gas Station",
+                        description: "Fuel payment",
+                        amount: 45.50,
+                        date: "2023-10-27",
+                        account: "checking",
+                        icon: "fas fa-gas-pump"
+                    },
+                    {
+                        id: 6,
+                        type: "expense",
+                        title: "Amazon Purchase",
+                        description: "Online shopping",
+                        amount: 89.99,
+                        date: "2023-10-25",
+                        account: "credit",
+                        icon: "fas fa-shopping-bag"
+                    }
+                ];
+                
+                // DOM Elements
+                this.loginScreen = document.getElementById('login-screen');
+                this.bankingApp = document.getElementById('banking-app');
+                this.loginForm = document.getElementById('login-form');
+                this.logoutBtn = document.getElementById('logout-btn');
+                this.userNameElement = document.getElementById('user-name');
+                this.userAvatar = document.getElementById('user-avatar');
+                this.welcomeName = document.getElementById('welcome-name');
+                this.checkingBalance = document.getElementById('checking-balance');
+                this.savingsBalance = document.getElementById('savings-balance');
+                this.transactionsList = document.getElementById('transactions-list');
+                this.transferForm = document.getElementById('transfer-form');
+                this.transferBtn = document.getElementById('transfer-btn');
+                this.transferModal = document.getElementById('transfer-modal');
+                this.successModal = document.getElementById('success-modal');
+                this.toast = document.getElementById('toast');
+                
+                // Initialize
+                this.init();
+            }
+            
+            init() {
+                // Check if user is already logged in (from session)
+                const savedUser = sessionStorage.getItem('bankingUser');
+                if (savedUser) {
+                    this.currentUser = JSON.parse(savedUser);
+                    this.isLoggedIn = true;
+                    this.showBankingApp();
+                }
+                
+                // Setup event listeners
+                this.setupEventListeners();
+                
+                // Format initial balances
+                this.formatBalances();
+                
+                // Render transactions
+                this.renderTransactions();
+            }
+            
+            setupEventListeners() {
+                // Login form
+                this.loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleLogin();
+                });
+                
+                // Logout button
+                this.logoutBtn.addEventListener('click', () => {
+                    this.handleLogout();
+                });
+                
+                // Quick transfer buttons
+                document.getElementById('quick-transfer-btn').addEventListener('click', () => {
+                    document.getElementById('from-account').focus();
+                });
+                
+                document.getElementById('transfer-from-checking').addEventListener('click', () => {
+                    document.getElementById('from-account').value = 'checking';
+                    document.getElementById('to-account').value = 'savings';
+                    document.getElementById('amount').focus();
+                });
+                
+                document.getElementById('transfer-from-savings').addEventListener('click', () => {
+                    document.getElementById('from-account').value = 'savings';
+                    document.getElementById('to-account').value = 'checking';
+                    document.getElementById('amount').focus();
+                });
+                
+                // Transfer form
+                this.transferForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleTransfer();
+                });
+                
+                // Modal close buttons
+                document.getElementById('close-transfer-modal').addEventListener('click', () => {
+                    this.closeModal('transfer-modal');
+                });
+                
+                document.getElementById('close-success-modal').addEventListener('click', () => {
+                    this.closeModal('success-modal');
+                });
+                
+                document.getElementById('close-success-btn').addEventListener('click', () => {
+                    this.closeModal('success-modal');
+                });
+                
+                document.getElementById('cancel-transfer').addEventListener('click', () => {
+                    this.closeModal('transfer-modal');
+                });
+                
+                // Confirm transfer button
+                document.getElementById('confirm-transfer').addEventListener('click', () => {
+                    this.executeTransfer();
+                });
+                
+                // Close modals when clicking outside
+                window.addEventListener('click', (e) => {
+                    if (e.target === this.transferModal) {
+                        this.closeModal('transfer-modal');
+                    }
+                    if (e.target === this.successModal) {
+                        this.closeModal('success-modal');
+                    }
+                });
+                
+                // Quick action buttons
+                document.getElementById('view-statements-btn').addEventListener('click', () => {
+                    this.showToast('Statement download started', 'Statements are being prepared for download.');
+                });
+                
+                document.getElementById('contact-support-btn').addEventListener('click', () => {
+                    this.showToast('Support contact', 'Our support team will contact you shortly.');
+                });
+            }
+            
+            handleLogin() {
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // Validate credentials
+                if (this.users[username] && this.users[username].password === password) {
+                    // Login successful
+                    this.currentUser = this.users[username];
+                    this.isLoggedIn = true;
+                    
+                    // Save to session storage
+                    sessionStorage.setItem('bankingUser', JSON.stringify(this.currentUser));
+                    
+                    // Show banking app
+                    this.showBankingApp();
+                    
+                    // Show success message
+                    this.showToast('Login Successful', `Welcome back, ${this.currentUser.welcomeName}!`);
+                } else {
+                    // Login failed
+                    this.showToast('Login Failed', 'Invalid username or password. Try demo_user / password123', 'error');
+                }
+            }
+            
+            handleLogout() {
+                // Clear session
+                sessionStorage.removeItem('bankingUser');
+                
+                // Reset state
+                this.currentUser = null;
+                this.isLoggedIn = false;
+                
+                // Show login screen
+                this.showLoginScreen();
+                
+                // Clear form
+                this.loginForm.reset();
+                
+                // Show logout message
+                this.showToast('Logged Out', 'You have been successfully logged out.');
+            }
+            
+            showBankingApp() {
+                // Update UI with user info
+                this.userNameElement.textContent = this.currentUser.fullName;
+                this.userAvatar.textContent = this.currentUser.avatarInitials;
+                this.welcomeName.textContent = this.currentUser.welcomeName;
+                
+                // Switch screens
+                this.loginScreen.style.display = 'none';
+                this.bankingApp.style.display = 'block';
+                
+                // Update balances
+                this.formatBalances();
+            }
+            
+            showLoginScreen() {
+                // Switch screens
+                this.bankingApp.style.display = 'none';
+                this.loginScreen.style.display = 'flex';
+            }
+            
+            formatBalances() {
+                // Format currency with USD symbol and commas
+                this.checkingBalance.textContent = this.formatCurrency(this.accounts.checking.balance);
+                this.savingsBalance.textContent = this.formatCurrency(this.accounts.savings.balance);
+            }
+            
+            formatCurrency(amount) {
+                // Format as USD currency
+                return new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD',
+                    minimumFractionDigits: 2
+                }).format(amount);
+            }
+            
+            renderTransactions() {
+                // Clear current list
+                this.transactionsList.innerHTML = '';
+                
+                // Sort transactions by date (newest first)
+                const sortedTransactions = [...this.transactions].sort((a, b) => {
+                    return new Date(b.date) - new Date(a.date);
+                });
+                
+                // Show only the 6 most recent transactions
+                const recentTransactions = sortedTransactions.slice(0, 6);
+                
+                if (recentTransactions.length === 0) {
+                    // Show empty state
+                    this.transactionsList.innerHTML = `
+                        <div class="no-transactions">
+                            <i class="fas fa-exchange-alt" style="font-size: 40px; margin-bottom: 15px; color: var(--light-gray);"></i>
+                            <h4>No transactions yet</h4>
+                            <p>Your transaction history will appear here</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Render each transaction
+                recentTransactions.forEach(transaction => {
+                    const transactionElement = document.createElement('div');
+                    transactionElement.className = 'transaction-item';
+                    
+                    // Determine icon and color based on transaction type
+                    let iconClass = 'transaction-icon ';
+                    let amountClass = 'transaction-amount ';
+                    
+                    if (transaction.type === 'income') {
+                        iconClass += 'income';
+                        amountClass += 'positive';
+                    } else if (transaction.type === 'expense') {
+                        iconClass += 'expense';
+                        amountClass += 'negative';
+                    } else {
+                        iconClass += 'transfer';
+                        amountClass += transaction.amount > 0 ? 'positive' : 'negative';
+                    }
+                    
+                    // Format date
+                    const transactionDate = new Date(transaction.date);
+                    const formattedDate = transactionDate.toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                    
+                    transactionElement.innerHTML = `
+                        <div class="transaction-info">
+                            <div class="${iconClass}">
+                                <i class="${transaction.icon}"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <h4>${transaction.title}</h4>
+                                <p>${formattedDate} • ${transaction.description}</p>
+                            </div>
+                        </div>
+                        <div class="${amountClass}">
+                            ${transaction.type === 'expense' ? '-' : '+'}${this.formatCurrency(Math.abs(transaction.amount))}
+                        </div>
+                    `;
+                    
+                    this.transactionsList.appendChild(transactionElement);
+                });
+            }
+            
+            handleTransfer() {
+                // Get form values
+                const fromAccount = document.getElementById('from-account').value;
+                const toAccount = document.getElementById('to-account').value;
+                const amount = parseFloat(document.getElementById('amount').value);
+                const description = document.getElementById('description').value || 'Transfer';
+                
+                // Validate
+                if (!fromAccount || !toAccount || !amount) {
+                    this.showToast('Validation Error', 'Please fill all required fields.', 'error');
+                    return;
+                }
+                
+                if (fromAccount === toAccount) {
+                    this.showToast('Validation Error', 'Cannot transfer to the same account.', 'error');
+                    return;
+                }
+                
+                if (amount <= 0) {
+                    this.showToast('Validation Error', 'Amount must be greater than 0.', 'error');
+                    return;
+                }
+                
+                // Check if sufficient funds
+                if (amount > this.accounts[fromAccount].balance) {
+                    this.showToast('Insufficient Funds', `Your ${this.accounts[fromAccount].name} does not have enough funds.`, 'error');
+                    return;
+                }
+                
+                // Prepare transfer details
+                const transferDetails = {
+                    fromAccount,
+                    toAccount,
+                    amount,
+                    description,
+                    fromAccountName: this.accounts[fromAccount].name,
+                    toAccountName: this.accounts[toAccount].name || 'External Account',
+                    fromAccountNumber: this.accounts[fromAccount].accountNumber,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Store transfer details temporarily
+                this.pendingTransfer = transferDetails;
+                
+                // Show confirmation modal
+                this.showTransferConfirmation(transferDetails);
+            }
+            
+            showTransferConfirmation(details) {
+                // Update modal content
+                const detailsContainer = document.getElementById('transfer-details');
+                detailsContainer.innerHTML = `
+                    <div style="background-color: #f8fafc; padding: 20px; border-radius: var(--border-radius); margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="color: var(--gray);">From:</span>
+                            <span style="font-weight: 500;">${details.fromAccountName} (${details.fromAccountNumber})</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="color: var(--gray);">To:</span>
+                            <span style="font-weight: 500;">${details.toAccountName}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="color: var(--gray);">Amount:</span>
+                            <span style="font-weight: 500; font-size: 20px; color: var(--primary);">${this.formatCurrency(details.amount)}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--gray);">Description:</span>
+                            <span style="font-weight: 500;">${details.description}</span>
+                        </div>
+                    </div>
+                `;
+                
+                // Show modal
+                this.openModal('transfer-modal');
+            }
+            
+            executeTransfer() {
+                if (!this.pendingTransfer) return;
+                
+                const { fromAccount, toAccount, amount, description } = this.pendingTransfer;
+                
+                // Update account balances
+                this.accounts[fromAccount].balance -= amount;
+                
+                // If transferring to another internal account
+                if (toAccount !== 'external' && this.accounts[toAccount]) {
+                    this.accounts[toAccount].balance += amount;
+                }
+                
+                // Add transaction to history
+                const newTransaction = {
+                    id: this.transactions.length + 1,
+                    type: "transfer",
+                    title: `Transfer ${fromAccount === 'checking' ? 'to Savings' : 'to Checking'}`,
+                    description: description,
+                    amount: -amount, // Negative for outgoing
+                    date: new Date().toISOString().split('T')[0],
+                    account: fromAccount,
+                    icon: "fas fa-exchange-alt"
+                };
+                
+                // Add corresponding incoming transaction if internal transfer
+                if (toAccount !== 'external' && this.accounts[toAccount]) {
+                    const incomingTransaction = {
+                        id: this.transactions.length + 2,
+                        type: "transfer",
+                        title: `Transfer from ${fromAccount === 'checking' ? 'Checking' : 'Savings'}`,
+                        description: description,
+                        amount: amount, // Positive for incoming
+                        date: new Date().toISOString().split('T')[0],
+                        account: toAccount,
+                        icon: "fas fa-exchange-alt"
+                    };
+                    this.transactions.push(incomingTransaction);
+                }
+                
+                this.transactions.push(newTransaction);
+                
+                // Update UI
+                this.formatBalances();
+                this.renderTransactions();
+                
+                // Close transfer modal
+                this.closeModal('transfer-modal');
+                
+                // Clear pending transfer
+                this.pendingTransfer = null;
+                
+                // Reset form
+                this.transferForm.reset();
+                
+                // Show success modal
+                this.showSuccessModal(amount, fromAccount, toAccount);
+            }
+            
+            showSuccessModal(amount, fromAccount, toAccount) {
+                // Update success message
+                const successMessage = document.getElementById('success-message');
+                successMessage.textContent = `${this.formatCurrency(amount)} has been transferred from your ${this.accounts[fromAccount].name} to ${toAccount === 'external' ? 'an external account' : 'your ' + this.accounts[toAccount].name}.`;
+                
+                // Show modal
+                this.openModal('success-modal');
+                
+                // Show toast notification
+                this.showToast('Transfer Successful', `Your transfer of ${this.formatCurrency(amount)} was completed.`);
+            }
+            
+            openModal(modalId) {
+                document.getElementById(modalId).style.display = 'flex';
+            }
+            
+            closeModal(modalId) {
+                document.getElementById(modalId).style.display = 'none';
+            }
+            
+            showToast(title, message, type = 'success') {
+                // Update toast content
+                document.getElementById('toast-title').textContent = title;
+                document.getElementById('toast-message').textContent = message;
+                
+                // Update toast type
+                this.toast.className = 'toast';
+                this.toast.classList.add(type);
+                
+                // Show toast
+                setTimeout(() => {
+                    this.toast.classList.add('show');
+                }, 10);
+                
+                // Hide after 5 seconds
+                setTimeout(() => {
+                    this.toast.classList.remove('show');
+                }, 5000);
+            }
+        }
+        
+        // Initialize the banking app when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            window.bankingApp = new OnlineBankingApp();
+        });
+    </script>
+</body>
+</html>
